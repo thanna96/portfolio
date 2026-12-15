@@ -1,4 +1,4 @@
-import { createContext, useContext } from "react";
+import { createContext, use } from "react";
 
 export type WindowControls = {
   bounds: { width: number; height: number };
@@ -11,4 +11,4 @@ export type WindowControls = {
   maximize: () => void;
 };
 export const WindowContext = createContext<WindowControls | null>(null);
-export const useWindowControls = () => useContext(WindowContext);
+export const useWindowControls = () => use(WindowContext);

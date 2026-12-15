@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 
-import { useWindowControls } from "./WindowContext";
 import { useWindowGeometry } from "../../hooks/useWindowGeometry";
+import { useWindowControls } from "./WindowContext";
 
 import type { KeyboardEvent, MouseEvent, ReactNode } from "react";
 

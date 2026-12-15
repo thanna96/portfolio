@@ -1,6 +1,6 @@
-import { RetroWindow, WindowMenu } from "./RetroWindow";
 import imageIcon from "../../files/icons/Windows 2000 Bitmap Image-4.png";
 import profile from "../../files/images/profile_picture.jpg";
+import { RetroWindow, WindowMenu } from "./RetroWindow";
 
 import type { WindowProps } from "./windowTypes";
 

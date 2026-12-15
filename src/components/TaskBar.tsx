@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 
-import { TaskBarMenu } from "./TaskBarMenu";
 import soundIcon from "../files/icons/sound_icon.png";
 import startIcon from "../files/icons/start_main.0.jpg";
 import { useTaskbarClock } from "../hooks/useTaskbarClock";
+import { TaskBarMenu } from "./TaskBarMenu";
 
 import type { WindowId } from "../utils/desktopTypes";
 

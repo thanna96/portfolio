@@ -40,7 +40,7 @@ export function Desktop() {
         onOpenContact={() => openWindow("contact")}
       />
       {windows.opened.map((id) => (
-        <WindowContext.Provider
+        <WindowContext
           key={id}
           value={{
             bounds,
@@ -60,7 +60,7 @@ export function Desktop() {
               onOpen={openWindow}
             />
           </Suspense>
-        </WindowContext.Provider>
+        </WindowContext>
       ))}
     </div>
   );

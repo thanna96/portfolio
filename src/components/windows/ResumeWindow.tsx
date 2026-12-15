@@ -1,6 +1,6 @@
+import documentIcon from "../../files/icons/Windows 2000 Text Document-2.png";
 import resumePages from "./resumePages.json";
 import { RetroWindow, WindowMenu } from "./RetroWindow";
-import documentIcon from "../../files/icons/Windows 2000 Text Document-2.png";
 
 import type { WindowProps } from "./windowTypes";
 
@@ -25,7 +25,7 @@ export default function ResumeWindow({ visible, close }: WindowProps) {
     >
       <div className="resume-pages" tabIndex={0} aria-label="Résumé pages">
         {resumePages.map((text, index) => (
-          <section key={index} aria-label={`Résumé page ${index + 1}`}>
+          <section key={text} aria-label={`Résumé page ${index + 1}`}>
             <img
               src={`/resume/page-${index + 1}.png`}
               alt={`Thomas Hanna résumé, page ${index + 1} of ${resumePages.length}`}

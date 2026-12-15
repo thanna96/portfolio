@@ -1,10 +1,10 @@
-import { RetroWindow, WindowMenu } from "./RetroWindow";
 import folderIcon from "../../files/icons/Windows 2000 Closed Folder-6.png";
 import removableDriveIcon from "../../files/icons/Windows 2000 Removable Drive-2.png";
 import { DesktopIconGroup } from "../DesktopIconGroup";
+import { RetroWindow, WindowMenu } from "./RetroWindow";
 
-import type { WindowProps } from "./windowTypes";
 import type { DesktopIconDefinition } from "../../utils/desktopTypes";
+import type { WindowProps } from "./windowTypes";
 
 type FolderMenuProps = WindowProps & {
   title: string;

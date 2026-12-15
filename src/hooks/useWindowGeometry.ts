@@ -39,7 +39,7 @@ export function useWindowGeometry({
     (rect: Geometry) => fitWindowToBounds(rect, getBounds()),
     [getBounds],
   );
-  const [geometry, setGeometry] = useState<Geometry>(() =>
+  const [savedGeometry, setSavedGeometry] = useState<Geometry>(() =>
     fitWindow({
       x: (getBounds().width - width) / 2 + cascadeOffset,
       y: (getBounds().height - height - TASKBAR_HEIGHT) / 2 + cascadeOffset,
@@ -47,7 +47,10 @@ export function useWindowGeometry({
       height: height + TITLEBAR_HEIGHT,
     }),
   );
-  const gesture = useRef<{
+  const geometry = bounds
+    ? fitWindowToBounds(savedGeometry, bounds)
+    : savedGeometry;
+  const gestureRef = useRef<{
     pointerId: number;
     x: number;
     y: number;
@@ -56,29 +59,29 @@ export function useWindowGeometry({
     handle: HTMLElement;
   } | null>(null);
   const endGesture = () => {
-    const current = gesture.current;
-    gesture.current = null;
+    const current = gestureRef.current;
+    gestureRef.current = null;
     if (current?.handle.hasPointerCapture?.(current.pointerId))
       current.handle.releasePointerCapture(current.pointerId);
   };
   useEffect(() => {
     const resized = () => {
       endGesture();
-      setGeometry((rect) => fitWindow(rect));
+      setSavedGeometry((rect) => fitWindow(rect));
     };
-    resized();
+    if (bounds) return endGesture;
     window.addEventListener("resize", resized);
     return () => {
       window.removeEventListener("resize", resized);
       endGesture();
     };
-  }, [fitWindow]);
+  }, [bounds, fitWindow]);
   useEffect(() => {
     if (minimized || maximized) endGesture();
   }, [minimized, maximized]);
   const startGesture = (event: PointerEvent<HTMLElement>, resize = false) => {
     if (
-      gesture.current ||
+      gestureRef.current ||
       maximized ||
       event.isPrimary === false ||
       event.button !== 0 ||
@@ -86,7 +89,7 @@ export function useWindowGeometry({
     )
       return;
     event.preventDefault();
-    gesture.current = {
+    gestureRef.current = {
       pointerId: event.pointerId,
       x: event.clientX,
       y: event.clientY,
@@ -97,14 +100,14 @@ export function useWindowGeometry({
     event.currentTarget.setPointerCapture?.(event.pointerId);
   };
   const moveGesture = (event: PointerEvent<HTMLElement>) => {
-    const current = gesture.current;
+    const current = gestureRef.current;
     if (!current || current.pointerId !== event.pointerId) return;
     const dx = event.clientX - current.x,
       dy = event.clientY - current.y;
     if (current.resize) {
-      setGeometry(resizeWindowToBounds(current.rect, dx, dy, getBounds()));
+      setSavedGeometry(resizeWindowToBounds(current.rect, dx, dy, getBounds()));
     } else
-      setGeometry(
+      setSavedGeometry(
         fitWindow({
           ...current.rect,
           x: current.rect.x + dx,
@@ -122,11 +125,11 @@ export function useWindowGeometry({
     if (delta[event.key]) {
       event.preventDefault();
       const [dx, dy] = delta[event.key];
-      setGeometry((current) =>
+      setSavedGeometry(
         fitWindow({
-          ...current,
-          width: Math.max(MIN_WINDOW_WIDTH, current.width + dx),
-          height: Math.max(MIN_WINDOW_HEIGHT, current.height + dy),
+          ...geometry,
+          width: Math.max(MIN_WINDOW_WIDTH, geometry.width + dx),
+          height: Math.max(MIN_WINDOW_HEIGHT, geometry.height + dy),
         }),
       );
     }

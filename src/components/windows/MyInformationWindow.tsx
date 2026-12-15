@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { RetroWindow } from "./RetroWindow";
 
 import type { WindowProps } from "./windowTypes";
@@ -15,6 +17,7 @@ export function MyInformationWindow({
   icon,
   close,
 }: MyInformationWindowProps) {
+  const [age] = useState(() => getAge(new Date()));
   return (
     <RetroWindow
       visible={visible}
@@ -62,7 +65,7 @@ export function MyInformationWindow({
             <dt>Job:</dt>
             <dd>Web Developer</dd>
             <dt>Age:</dt>
-            <dd>{getAge(new Date())}</dd>
+            <dd>{age}</dd>
             <dt>Location:</dt>
             <dd>NYC Metro Area</dd>
             <dt>Email:</dt>

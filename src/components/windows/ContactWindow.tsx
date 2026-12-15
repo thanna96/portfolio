@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-import { RetroWindow, WindowMenu } from "./RetroWindow";
 import documentIcon from "../../files/icons/Windows 2000 Text Document-2.png";
+import { RetroWindow, WindowMenu } from "./RetroWindow";
 
 import type { WindowProps } from "./windowTypes";
 
