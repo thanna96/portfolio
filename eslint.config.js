@@ -3,11 +3,13 @@ import { fileURLToPath } from 'node:url';
 import js from '@eslint/js';
 import globals from 'globals';
 import vitest from '@vitest/eslint-plugin';
-import { FlatCompat } from '@eslint/eslintrc';
+import react from '@eslint-react/eslint-plugin';
+import { importX } from 'eslint-plugin-import-x';
+import prettier from 'eslint-plugin-prettier/recommended';
+import reactHooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
 const tsconfigRootDir = fileURLToPath(new URL('.', import.meta.url));
-const compat = new FlatCompat({ baseDirectory: tsconfigRootDir });
 
 const sourceFiles = ['src/**/*.{ts,tsx,js,jsx}'];
 const tsFiles = ['src/**/*.{ts,tsx}'];
@@ -16,19 +18,13 @@ const testFiles = [
   'src/**/__tests__/**/*.{ts,tsx,js,jsx}',
 ];
 
-const sourcePluginConfigs = compat
-  .extends(
-    'plugin:import/recommended',
-    'plugin:import/typescript',
-    'plugin:react/recommended',
-    'plugin:react/jsx-runtime',
-    'plugin:react-hooks/recommended',
-    'plugin:prettier/recommended'
-  )
-  .map((config) => ({
-    ...config,
-    files: sourceFiles,
-  }));
+const sourcePluginConfigs = [
+  importX.flatConfigs.recommended,
+  importX.flatConfigs.typescript,
+  react.configs['recommended-typescript'],
+  reactHooks.configs.flat.recommended,
+  prettier,
+].map((config) => ({ ...config, files: sourceFiles }));
 
 export default [
   {
@@ -57,10 +53,7 @@ export default [
       },
     },
     settings: {
-      react: {
-        version: 'detect',
-      },
-      'import/resolver': {
+      'import-x/resolver': {
         node: {
           extensions: ['.js', '.jsx', '.ts', '.tsx'],
         },
@@ -68,9 +61,7 @@ export default [
       },
     },
     rules: {
-      'react/react-in-jsx-scope': 'off',
-      'react/prop-types': 'off',
-      'import/order': [
+      'import-x/order': [
         'warn',
         {
           alphabetize: { order: 'asc', caseInsensitive: true },
@@ -85,8 +76,8 @@ export default [
           'newlines-between': 'always',
         },
       ],
-      'import/no-named-as-default': 'off',
-      'import/no-unresolved': 'off',
+      'import-x/no-named-as-default': 'off',
+      'import-x/no-unresolved': 'off',
       'prettier/prettier': 'warn',
       '@typescript-eslint/array-type': 'off',
       '@typescript-eslint/consistent-type-definitions': 'off',
