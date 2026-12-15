@@ -94,7 +94,7 @@ export const projectIcons: DesktopIconDefinition[] = [
     id: "crypto-chat",
     text: "Crypto Chat",
     image: textDocument,
-    href: "https://github.com/thanna96/Crypto-Chat",
+    href: "https://github.com/thanna96/CryptoChat-Next",
   },
   {
     id: "termgrid",
