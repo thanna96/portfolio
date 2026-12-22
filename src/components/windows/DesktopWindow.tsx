@@ -1,11 +1,12 @@
 import { lazy } from "react";
 
 import { windowMetadata } from "../../utils/desktopConfig";
+import { projects } from "../../utils/projects";
 import {
   bookmarkIcons,
   languageIcons,
   getMyDocsIcons,
-  projectIcons,
+  getProjectIcons,
 } from "../iconsFolder";
 
 import type { WindowId } from "../../utils/desktopTypes";
@@ -21,6 +22,7 @@ const ContactWindow = lazy(() => import("./ContactWindow"));
 const ResumeWindow = lazy(() => import("./ResumeWindow"));
 const PaintWindow = lazy(() => import("./PaintWindow"));
 const ExplorerWindow = lazy(() => import("./ExplorerWindow"));
+const TerminalWindow = lazy(() => import("./TerminalWindow"));
 const FolderMenu = lazy(() =>
   import("./FolderMenu").then((module) => ({
     default: module.FolderMenu,
@@ -42,7 +44,7 @@ function getFolderIcons(id: WindowId, onOpen: (id: WindowId) => void) {
     case "my_languages":
       return languageIcons;
     case "my_projects":
-      return projectIcons;
+      return getProjectIcons(onOpen);
     default:
       return bookmarkIcons;
   }
@@ -50,6 +52,17 @@ function getFolderIcons(id: WindowId, onOpen: (id: WindowId) => void) {
 
 export function DesktopWindow({ id, onClose, onOpen }: DesktopWindowProps) {
   const props = { visible: true, close: onClose };
+  const project = projects.find((item) => item.id === id);
+  if (project) {
+    return (
+      <TerminalWindow
+        {...props}
+        {...windowMetadata[id]}
+        program={project.program}
+        href={project.href}
+      />
+    );
+  }
   switch (id) {
     case "minesweeper":
       return <MinesweeperWindow {...props} />;

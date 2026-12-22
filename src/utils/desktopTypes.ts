@@ -1,3 +1,5 @@
+import type { ProjectId } from "./projects";
+
 export type WindowId =
   | "minesweeper"
   | "contact"
@@ -8,7 +10,8 @@ export type WindowId =
   | "my_documents"
   | "my_languages"
   | "my_projects"
-  | "my_bookmarks";
+  | "my_bookmarks"
+  | ProjectId;
 
 export type DesktopIconDefinition = {
   id: string;

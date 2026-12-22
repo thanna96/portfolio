@@ -1,8 +1,10 @@
 import imageFile from "../files/icons/Windows 2000 Bitmap Image-4.png";
 import bookmarkIcon from "../files/icons/Windows 2000 Internet Document-5.png";
 import textDocument from "../files/icons/Windows 2000 Text Document-2.png";
+import { projects } from "../utils/projects";
 
 import type { DesktopIconDefinition } from "../utils/desktopTypes";
+import type { ProjectId } from "../utils/projects";
 
 export const getMyDocsIcons = (
   openProfile: () => void,
@@ -65,50 +67,15 @@ export const languageIcons: DesktopIconDefinition[] = [
     href: "https://learn.microsoft.com/en-us/sql/",
   },
 ];
-export const projectIcons: DesktopIconDefinition[] = [
-  {
-    id: "portfolio-website",
-    text: "Portfolio Website",
-    image: textDocument,
-    href: "/",
-  },
-  {
-    id: "calculator-web-app",
-    text: "Calculator Web App",
-    image: textDocument,
-    href: "https://github.com/thanna96/calculator-web-app",
-  },
-  {
-    id: "ai-risk-intelligence-platform",
-    text: "AI Risk Intelligence Platform",
-    image: textDocument,
-    href: "https://github.com/thanna96/lenses-hackathon",
-  },
-  {
-    id: "ecommerce-store",
-    text: "Ecommerce Store",
-    image: textDocument,
-    href: "https://test-store-thomas-hanna.netlify.app/",
-  },
-  {
-    id: "crypto-chat",
-    text: "Crypto Chat",
-    image: textDocument,
-    href: "https://cryptochat-next.onrender.com/",
-  },
-  {
-    id: "termgrid",
-    text: "Termgrid",
-    image: textDocument,
-    href: "https://app.termgrid.com/",
-  },
-  {
-    id: "az-auto",
-    text: "AZ-Auto",
-    image: textDocument,
-    href: "https://az-auto.netlify.app/",
-  },
-];
+export const getProjectIcons = (
+  openProject: (id: ProjectId) => void,
+): DesktopIconDefinition[] =>
+  projects.map(({ id, text }) => ({
+    id,
+    text,
+    image: "/command-prompt.svg",
+    onClick: () => openProject(id),
+  }));
 export const bookmarkIcons: DesktopIconDefinition[] = [
   {
     id: "twitter",

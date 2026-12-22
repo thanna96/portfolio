@@ -24,7 +24,7 @@ export function DesktopIcon({
     onClick?.();
   };
   const className = classNames(
-    "block cursor-pointer relative mb-2 w-[80px] bg-transparent p-0 text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700",
+    "block cursor-pointer relative self-start mb-2 w-[80px] bg-transparent p-0 text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700",
     isFolder && "border-black text-black!",
     focused === id && "border border-dashed",
   );

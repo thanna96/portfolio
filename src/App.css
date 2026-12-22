@@ -135,3 +135,10 @@ a { color: inherit; }
 @media (max-width: 500px) { .taskbar-clock { padding: 0 4px; margin: 0; } .taskbar-clock time { font-size: 12px; } .taskbar-clock > img { display: none; } }
 
 .desktop-surface { position: relative; width: 100%; height: 100%; overflow: hidden; isolation: isolate; }
+
+.terminal-screen { margin: 2px !important; padding: 6px 8px; border: 2px solid; border-color: #808080 #fff #fff #808080; background: #000; color: #c0c0c0; font: 14px/1.4 "Lucida Console", "Courier New", monospace; text-align: left; }
+.terminal-screen p { margin: 0; overflow-wrap: anywhere; }
+.terminal-screen a { color: #fff; text-decoration: underline; }
+.terminal-cursor { display: inline-block; width: 8px; height: 2px; background: #c0c0c0; animation: terminal-blink 1s steps(1) infinite; }
+@keyframes terminal-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .terminal-cursor { animation: none; } }
