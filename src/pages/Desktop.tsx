@@ -14,13 +14,19 @@ export function Desktop() {
   const { surfaceRef, bounds } = useDesktopBounds();
   const [windows, dispatch] = useReducer(windowReducer, initialWindows);
   const openWindow = (id: WindowId) => dispatch({ type: "open", id });
+  const openShortcut = (id: WindowId) => {
+    // A game that is already running is brought back instead of relaunched.
+    const launching =
+      id === "minesweeper" && !windows.opened.includes("minesweeper");
+    openWindow(launching ? "minesweeper_launcher" : id);
+  };
   const closeWindow = (id: WindowId) => dispatch({ type: "close", id });
   const desktopIcons: DesktopIconDefinition[] = desktopShortcuts.map(
     ({ id, text }) => ({
       id,
       text,
       image: windowMetadata[id].icon,
-      onClick: () => openWindow(id),
+      onClick: () => openShortcut(id),
     }),
   );
   const taskbarWindows = windows.opened.map((id) => ({

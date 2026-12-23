@@ -2,6 +2,7 @@ import type { ProjectId } from "./projects";
 
 export type WindowId =
   | "minesweeper"
+  | "minesweeper_launcher"
   | "contact"
   | "resume"
   | "profile_picture"

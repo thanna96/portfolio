@@ -10,18 +10,18 @@ import type { ProjectId } from "./projects";
 
 type WindowMetadata = { title: string; icon: string };
 
+const terminalWindow = (program: string): WindowMetadata => ({
+  title: `C:\\WINNT\\system32\\cmd.exe - ${program}`,
+  icon: "/command-prompt.svg",
+});
+
 const projectWindows = Object.fromEntries(
-  projects.map(({ id, program }) => [
-    id,
-    {
-      title: `C:\\WINNT\\system32\\cmd.exe - ${program}`,
-      icon: "/command-prompt.svg",
-    },
-  ]),
+  projects.map(({ id, program }) => [id, terminalWindow(program)]),
 ) as Record<ProjectId, WindowMetadata>;
 
 export const windowMetadata: Record<WindowId, WindowMetadata> = {
   minesweeper: { title: "Minesweeper", icon: "/minesweeper.svg" },
+  minesweeper_launcher: terminalWindow("Minesweeper"),
   my_information: { title: "About This Person", icon: computer },
   internet: { title: "Internet Explorer", icon: internet },
   my_documents: { title: "My Documents", icon: folderIcon },

@@ -9,8 +9,9 @@ type TerminalWindowProps = WindowProps & {
   icon: string;
   /** Executable name shown at the prompt, without its extension. */
   program: string;
-  href: string;
-};
+} & (
+    { href: string; onLaunch?: never } | { onLaunch: () => void; href?: never }
+  );
 
 // Browsers only allow a new tab for a few seconds after a click, so keep the
 // whole sequence short.
@@ -26,7 +27,10 @@ function openInNewTab(href: string) {
   return true;
 }
 
-/** Plays a program launch, opens its page in a new tab, then closes itself. */
+/**
+ * Plays a program launch, then closes itself after opening the program: a page
+ * in a new tab, or another desktop window through onLaunch.
+ */
 export function TerminalWindow({
   visible,
   close,
@@ -34,12 +38,15 @@ export function TerminalWindow({
   icon,
   program,
   href,
+  onLaunch,
 }: TerminalWindowProps) {
   const lines = [
     `C:\\>${program}.exe`,
     `Loading ${program}...`,
     "Initializing modules......... OK",
-    "Connecting to server......... OK",
+    onLaunch
+      ? "Laying mines................. OK"
+      : "Connecting to server......... OK",
     "Starting application......... OK",
   ];
   const lineCount = lines.length;
@@ -47,8 +54,12 @@ export function TerminalWindow({
   const [blocked, setBlocked] = useState(false);
 
   const launch = useEffectEvent(() => {
-    if (openInNewTab(href)) close();
-    else setBlocked(true);
+    if (href !== undefined && !openInNewTab(href)) {
+      setBlocked(true);
+      return;
+    }
+    onLaunch?.();
+    close();
   });
 
   useEffect(() => {

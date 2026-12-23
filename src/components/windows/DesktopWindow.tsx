@@ -64,6 +64,15 @@ export function DesktopWindow({ id, onClose, onOpen }: DesktopWindowProps) {
     );
   }
   switch (id) {
+    case "minesweeper_launcher":
+      return (
+        <TerminalWindow
+          {...props}
+          {...windowMetadata.minesweeper_launcher}
+          program="Minesweeper"
+          onLaunch={() => onOpen("minesweeper")}
+        />
+      );
     case "minesweeper":
       return <MinesweeperWindow {...props} />;
     case "my_information":

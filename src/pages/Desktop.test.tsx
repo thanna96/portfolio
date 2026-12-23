@@ -61,6 +61,38 @@ describe("Desktop windows", () => {
     expect(contact).toHaveAttribute("data-active", "true");
   });
 
+  it("launches Minesweeper from a terminal and restores a running game directly", async () => {
+    const user = userEvent.setup();
+    render(<Desktop />);
+    const shortcut = screen.getByRole("button", { name: "Minesweeper" });
+    await user.click(shortcut);
+    const terminal = await screen.findByRole(
+      "dialog",
+      { name: /cmd\.exe - Minesweeper/ },
+      { timeout: 5000 },
+    );
+    expect(
+      screen.queryByRole("dialog", { name: "Minesweeper" }),
+    ).not.toBeInTheDocument();
+    const game = await screen.findByRole(
+      "dialog",
+      { name: "Minesweeper" },
+      { timeout: 5000 },
+    );
+    expect(terminal).not.toBeInTheDocument();
+    expect(game).toHaveAttribute("data-active", "true");
+
+    await user.click(
+      within(game).getByRole("button", { name: "Minimize Minesweeper" }),
+    );
+    expect(game).not.toBeVisible();
+    await user.click(shortcut);
+    expect(game).toBeVisible();
+    expect(
+      screen.queryByRole("dialog", { name: /cmd\.exe/ }),
+    ).not.toBeInTheDocument();
+  }, 15000);
+
   it("opens one window on repeated activation, closes it and allows reopening", async () => {
     const user = userEvent.setup();
     render(<Desktop />);
