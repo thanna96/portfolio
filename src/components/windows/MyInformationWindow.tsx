@@ -52,7 +52,7 @@ export function MyInformationWindow({
           <img src={icon} alt="" />
           <div>
             <h1>Thomas Hanna</h1>
-            <p>Web Developer</p>
+            <p>Software Developer</p>
             <p>Personal Information</p>
           </div>
         </header>
@@ -63,7 +63,7 @@ export function MyInformationWindow({
             <dt>Name:</dt>
             <dd>Thomas Hanna</dd>
             <dt>Job:</dt>
-            <dd>Web Developer</dd>
+            <dd>Software Developer</dd>
             <dt>Age:</dt>
             <dd>{age}</dd>
             <dt>Location:</dt>
@@ -75,16 +75,13 @@ export function MyInformationWindow({
         <fieldset className="properties-group properties-about">
           <legend>About</legend>
           <p>
-            Detail-oriented Front End Developer with 5+ years of experience
-            designing, developing, and deploying high-performance, responsive
-            web applications. Skilled in React.js, TypeScript, and Next.js with
-            strong expertise in state management, component architecture, and
-            front-end performance optimization. Adept at collaborating with
-            cross-functional teams in Agile environments to deliver scalable,
-            accessible, and SEO-optimized digital products. Demonstrated success
-            in migrating legacy codebases, building reusable UI libraries, and
-            improving load times and user engagement through modern web
-            technologies and CI/CD pipelines.
+            Full-stack Software Engineer with 5+ years of experience building
+            web applications for government and enterprise users. Skilled in
+            React, TypeScript, Next.js, and REST APIs. Experienced in
+            translating complex program requirements into accessible online
+            services, building dashboards for financial planning, and connecting
+            business applications to backend services. Works with product and
+            design teams to improve usability and performance.
           </p>
           <p>
             My interest in programming in web development officially started
@@ -95,10 +92,9 @@ export function MyInformationWindow({
             programming was something I enjoyed so much.
           </p>
           <p>
-            Fast forward years later and I am currently working as a web
-            developer and I could not be happier. I primarily do front end work
-            with JS using React and Angular but I am also open to back end dev
-            too!
+            Fast forward years later and I am currently working as a software
+            developer and I could not be happier. I work across the full stack,
+            mostly with React, TypeScript, and Next.js!
           </p>
         </fieldset>
       </section>
