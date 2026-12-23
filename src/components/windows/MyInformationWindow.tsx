@@ -75,7 +75,7 @@ export function MyInformationWindow({
         <fieldset className="properties-group properties-about">
           <legend>About</legend>
           <p>
-            Detail-oriented Front End Developer with 4+ years of experience
+            Detail-oriented Front End Developer with 5+ years of experience
             designing, developing, and deploying high-performance, responsive
             web applications. Skilled in React.js, TypeScript, and Next.js with
             strong expertise in state management, component architecture, and
