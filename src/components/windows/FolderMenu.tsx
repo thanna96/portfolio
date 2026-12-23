@@ -2,6 +2,7 @@ import folderIcon from "../../files/icons/Windows 2000 Closed Folder-6.png";
 import removableDriveIcon from "../../files/icons/Windows 2000 Removable Drive-2.png";
 import { DesktopIconGroup } from "../DesktopIconGroup";
 import { RetroWindow, WindowMenu } from "./RetroWindow";
+import { useWindowControls } from "./WindowContext";
 
 import type { DesktopIconDefinition } from "../../utils/desktopTypes";
 import type { WindowProps } from "./windowTypes";
@@ -12,13 +13,16 @@ type FolderMenuProps = WindowProps & {
 };
 
 export function FolderMenu({ visible, close, title, icons }: FolderMenuProps) {
+  // Phones fit three icons per row, so fuller folders open taller there.
+  const desktopWidth = useWindowControls()?.bounds.width ?? window.innerWidth;
+  const needsThirdRow = desktopWidth < 500 && icons.length > 6;
   return (
     <RetroWindow
       visible={visible}
       close={close}
       title={title}
       icon={folderIcon}
-      height={400}
+      height={needsThirdRow ? 530 : 400}
       toolbar={
         <>
           <WindowMenu items={["File", "Edit", "View"]} />
